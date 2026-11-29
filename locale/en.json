@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Vision Bridge",
+    "description": "Open an image from a path, URL, data: URL, the clipboard or the screen and let the main model see it directly."
+  }
+}

@@ -1,0 +1,48 @@
+# 依赖（本包零运行时依赖，这里只为防误提交与目录安装残留）
+node_modules/
+.pnpm-store/
+
+# 打包产物：由 `npm run pack:tgz` 生成，可随时重建，不进版本库
+*.tgz
+*.tar.gz
+package/
+
+# 日志
+*.log
+logs/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# 环境变量与凭据 —— 任何一项都不允许入库
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+
+# 编辑器与 IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 操作系统杂项
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 临时文件与本地调试产物
+*.tmp
+*.temp
+*.bak
+*.orig
+.cache/
+coverage/
+tmp/
+*.local.*

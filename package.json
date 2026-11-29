@@ -1,0 +1,63 @@
+{
+  "name": "@local/dsh-vision-bridge",
+  "version": "0.2.1",
+  "private": true,
+  "description": "Give the main model eyes: load an image from a path, URL, data: URL, the clipboard or the screen, and hand the picture itself to the conversation, without a second model.",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "dsh-bundle",
+    "cordis",
+    "deepseek",
+    "vision",
+    "multimodal",
+    "image",
+    "screenshot",
+    "clipboard",
+    "llm-tool"
+  ],
+  "author": "xiaohuajia2005 <anhuizhangyi@qq.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xiaohuajia2005/dsh-vision-bridge.git"
+  },
+  "homepage": "https://github.com/xiaohuajia2005/dsh-vision-bridge#readme",
+  "bugs": {
+    "url": "https://github.com/xiaohuajia2005/dsh-vision-bridge/issues"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/en.json",
+    "locale/zh.json",
+    "docs/DETAIL.md",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "tests/harness.mjs",
+    "tests/contract.test.mjs",
+    "tests/protocol.test.mjs"
+  ],
+  "scripts": {
+    "test": "node --test tests/contract.test.mjs tests/protocol.test.mjs",
+    "check": "node --check index.js && node --test tests/contract.test.mjs tests/protocol.test.mjs",
+    "prepack": "node --test tests/contract.test.mjs tests/protocol.test.mjs",
+    "pack:tgz": "node scripts/pack.mjs"
+  },
+  "engines": {
+    "node": ">=22",
+    "dsh": "0.2.2-rc.5"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+name: test
+
+# 剪贴板与截屏只有 Windows 实现，而测试本身是纯逻辑的（不触发真实截屏），
+# 所以 CI 直接在 Windows 上跑，与真实验收环境一致。
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: node ${{ matrix.node }}
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      # 零运行时依赖，不需要 npm install / npm ci
+      - name: Syntax check
+        run: node --check index.js
+
+      - name: Unit tests (offline, no DSH, no model credentials)
+        run: npm test
