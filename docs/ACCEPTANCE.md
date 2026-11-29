@@ -142,3 +142,26 @@
 **D3 的安装方式边界（已闭环）**
 
 用 `.tgz` 安装时 pnpm 装的是实体包，`remove_bundle` 之后目录被完全删除、`package.json` 无残留引用（本轮已实测）。用目录方式安装（开发时常用）时 pnpm 会建一个指向源码的符号链接，`remove_bundle` 不会删它，需要手动清理——这是 pnpm 的行为，不是本插件的残留；插件本身不写任何文件、不起任何后台任务。**结论：交付与验收一律用 `.tgz`。**
+
+## 0.3.0 发布物（2026-11-29 22:5x）
+
+「开源化」发布。**不含任何运行时代码变更**：`index.js`、`cordis.patch.yml`、
+`locale/{en,zh}.json` 与 0.2.1 逐字节一致，测试仍 26/26。
+
+- 路径：`<repo>\dsh-vision-bridge-0.3.0.tgz`
+- 大小：29 856 bytes
+- SHA-256：`3134ec55d3d34d376518d49ef17657dae34df44d7a5ce7f3bb28414e62e2690a`
+- 内容 13 个文件 = `package.json` + `files` 白名单 12 项（较 0.2.1 增补 `LICENSE` 与 `CHANGELOG.md`）
+- 生成方式：`npm run pack:tgz`，脚本自校验通过 —— 13/13 逐字节一致，测试 26/26
+- 版本号 bump 理由：白名单变动使包内容与 0.2.1 不同，而「同版本号不得对应不同字节」，
+  故按 SemVer 取 MINOR（新增文件、无行为变更、向后兼容）
+- GitHub：tag `v0.3.0` + Release，`.tgz` 作为 Release 附件分发
+- 安装：装进目标 profile 后**必须重启 DSH 进程**（详见上文「一个必须记下的坑」）。
+  本次源码未变，重启的意义在于让运行时重新指向新安装目录：
+
+  ```
+  dsh.cmd plugin --profile desktop add ".\dsh-vision-bridge-0.3.0.tgz"
+  ```
+
+- 待办：重启后复跑 A1（本地路径）、A2（URL）、A7（剪贴板）、A8（截屏）四项，
+  确认三个工具在 0.3.0 上一次性就位。

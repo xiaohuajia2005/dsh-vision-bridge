@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-vision-bridge",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "private": true,
   "description": "Give the main model eyes: load an image from a path, URL, data: URL, the clipboard or the screen, and hand the picture itself to the conversation, without a second model.",
   "keywords": [
@@ -41,6 +41,7 @@
     "icon.svg",
     "README.md",
     "LICENSE",
+    "CHANGELOG.md",
     "tests/harness.mjs",
     "tests/contract.test.mjs",
     "tests/protocol.test.mjs"

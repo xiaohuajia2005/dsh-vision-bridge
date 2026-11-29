@@ -115,17 +115,17 @@
 ```powershell
 # 1) 打包（内部先跑测试，任何一条失败即中止）
 npm run pack:tgz
-#    → dsh-vision-bridge-0.2.1.tgz，并打印 SHA-256
+#    → dsh-vision-bridge-0.3.0.tgz，并打印 SHA-256
 
 # 2) 装进目标 profile
 #    注意：全局 npm 装的 dsh 是 0.2.2-rc.1，会被版本闸门拒绝；
 #    必须用 App 自带、与运行态一致的 rc.5 CLI。
 & "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" `
-    plugin --profile desktop add ".\dsh-vision-bridge-0.2.1.tgz"
+    plugin --profile desktop add ".\dsh-vision-bridge-0.3.0.tgz"
 ```
 
 安装成功的标志：`package.json` 的 `dependencies` 出现
-`"@local/dsh-vision-bridge": "file:.../dsh-vision-bridge-0.2.1.tgz"`，
+`"@local/dsh-vision-bridge": "file:.../dsh-vision-bridge-0.3.0.tgz"`，
 `dsh.profile.bundles` 末尾出现 `"@local/dsh-vision-bridge"`，
 且 `node_modules\@local\dsh-vision-bridge\` 是一个实体目录（不是符号链接）。
 
