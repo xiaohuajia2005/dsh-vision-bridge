@@ -3,6 +3,7 @@
 **给主模型一双眼睛。** 把本地路径、网址、`data:` URL、系统剪贴板或当前屏幕上的图片，原样送进这一轮对话 —— 不经过第二个模型转述。
 
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
+[![test](https://github.com/xiaohuajia2005/dsh-vision-bridge/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/xiaohuajia2005/dsh-vision-bridge/actions/workflows/test.yml)
 [![node](https://img.shields.io/badge/node-%3E%3D22-brightgreen.svg)](https://nodejs.org)
 [![tests](https://img.shields.io/badge/tests-26%20passed-brightgreen.svg)](./tests)
 [![dsh](https://img.shields.io/badge/dsh-0.2.2--rc.5-informational.svg)](https://github.com/deepseek-ai)
